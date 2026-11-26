@@ -8,14 +8,9 @@ This repository contains the official implementation of the following Pacific Gr
 ## Repository Structure
 
 ```text
-FDLF/
-├── INR.py
+FDNR/
 ├── OURS.py
 ├── utils.py
-├── INR_base/
-│   ├── load_data.py
-│   ├── model.py
-│   └── train.py
 ├── OURS_base/
 │   ├── load_data.py
 │   ├── model.py
@@ -27,39 +22,15 @@ FDLF/
 
 ### `utils.py`
 
-`utils.py` contains basic utility functions shared by different methods, such as dataset selection, learning rate scheduling, and other common training utilities.
-
-### `INR_base/`
-
-`INR_base/` contains the implementation of the baseline INR methods used for comparison.
-
-- `load_data.py`: data loading and preprocessing for baseline methods.
-- `model.py`: model definitions of the compared INR methods, including **CoordNet**, **KD-INR**, **FINER**, and **NGP**.
-- `train.py`: data loading, training, inference, and output generation for the baseline methods.
+`utils.py` contains utility functions used by our method, such as dataset selection, learning rate scheduling, and other training utilities.
 
 ### `OURS_base/`
 
-`OURS_base/` follows a similar structure to `INR_base/`, but implements our proposed method.
+`OURS_base/` contains the implementation of our proposed method.
 
 - `load_data.py`: data loading and preprocessing for our method.
 - `model.py`: model definition of our frequency decomposition INR framework.
 - `train.py`: data loading, training, inference, and output generation for our method.
-
-### `INR.py`
-
-`INR.py` is the main script for training and inference of the baseline methods.
-
-Example usage:
-
-```bash
-python INR.py --dataset vortex --model KDINR --mode train
-```
-
-For evaluation or inference only:
-
-```bash
-python INR.py --dataset vortex --model KDINR --mode eval
-```
 
 ### `OURS.py`
 
@@ -84,15 +55,6 @@ python OURS.py --dataset vortex --mode eval
 > For large-scale data compression (e.g., datasets exceeding 10 GB), the increased number of parameter updates per epoch may lead to unstable training at higher learning rates. Therefore, we recommend reducing the learning rate from `5e-5` to `2e-5` to improve training stability.
 
 
-## Supported Baselines
-
-The following baseline methods are implemented in `INR_base/model.py`:
-
-- CoordNet
-- KD-INR
-- FINER
-- NGP
-
 ## Dataset
 
 The `dataset/` folder contains example volume data used by the scripts. The raw volume files are read during training and inference according to the dataset name specified by the command line arguments.
@@ -116,6 +78,5 @@ Main environment:
 - scikit-image 0.21.0
 - Matplotlib 3.7.5
 - tqdm 4.66.4
-- tiny-cuda-nn
 
 The code may also run under other compatible CUDA/PyTorch environments.
